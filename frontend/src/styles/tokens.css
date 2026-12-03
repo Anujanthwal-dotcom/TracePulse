@@ -1,0 +1,215 @@
+/* ==========================================================================
+ * TracePulse Design System Tokens
+ * PostHog-inspired visual identity · Linear layout discipline · Stripe clarity
+ * ========================================================================== */
+
+:root,
+.light {
+  color-scheme: light;
+
+  /* --- Foundation Surfaces --- */
+  --mp-bg-canvas: #f3f4ee; /* Warm off-white canvas */
+  --mp-bg-sidebar: #eceee6; /* Pale sage-tinted sidebar */
+  --mp-bg-surface: #fdfdfb; /* Crisp warm-white elevated card */
+  --mp-bg-subtle: #e7e9df; /* Soft neutral tint for wells & inputs */
+  --mp-bg-mint: #e3efe6; /* Soft mint green highlight surface */
+  --mp-bg-sage: #d7e2d8; /* Pale sage green secondary surface */
+
+  /* --- Ink / Typography --- */
+  --mp-text-primary: #151515; /* Deep charcoal near-black */
+  --mp-text-secondary: #4a4c47; /* Secondary body ink */
+  --mp-text-muted: #6c6f68; /* Compact metadata & captions */
+  --mp-text-inverse: #fdfdfb;
+
+  /* --- Borders --- */
+  --mp-border-subtle: #e4e6dc;
+  --mp-border-default: #d3d6ca;
+  --mp-border-strong: #b4b8aa;
+
+  /* --- Brand & Semantic Accents --- */
+  --mp-orange: #f54e00; /* Signature primary action orange */
+  --mp-orange-hover: #df4700;
+  --mp-orange-lip: #b83800; /* Tactile bottom edge on primary buttons */
+  --mp-orange-soft: #fff0e6;
+  --mp-orange-border: #fdb48e;
+
+  --mp-blue: #1d4ed8; /* Electric blue for selections & links */
+  --mp-blue-soft: #e7effe;
+  --mp-blue-border: #93b8fd;
+
+  --mp-green: #217a4b; /* Restrained green for positive indicators */
+  --mp-green-soft: #e2f3e9;
+  --mp-green-border: #8ac9a5;
+
+  --mp-magenta: #be26c9; /* Occasional magenta visual accent */
+  --mp-magenta-soft: #fae8ff;
+  --mp-magenta-border: #e593f5;
+
+  --mp-purple: #6d28d9; /* Purple analytics & AI accent */
+  --mp-purple-soft: #eee9fe;
+  --mp-purple-border: #bfa8fc;
+
+  --mp-amber: #c27803; /* Warning / neutral-alert */
+  --mp-amber-soft: #fef3c7;
+  --mp-amber-border: #f5c951;
+
+  --mp-red: #dc2626; /* Destructive / negative delta */
+  --mp-red-soft: #fee2e2;
+  --mp-red-border: #fca5a5;
+
+  /* --- Typography --- */
+  --mp-font-sans:
+    'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Radii (Moderate, crisp SaaS corners) --- */
+  --mp-radius-xs: 4px;
+  --mp-radius-sm: 6px;
+  --mp-radius-md: 8px;
+  --mp-radius-lg: 10px;
+  --mp-radius-xl: 12px;
+  --mp-radius-full: 9999px;
+
+  /* --- Spacing Scale (4px baseline) --- */
+  --mp-space-1: 0.25rem;
+  --mp-space-2: 0.5rem;
+  --mp-space-3: 0.75rem;
+  --mp-space-4: 1rem;
+  --mp-space-5: 1.25rem;
+  --mp-space-6: 1.5rem;
+  --mp-space-8: 2rem;
+  --mp-space-10: 2.5rem;
+  --mp-space-12: 3rem;
+
+  /* --- Restrained Shadows & Tactile Elevation --- */
+  --mp-shadow-xs: 0 1px 2px rgba(21, 21, 21, 0.05);
+  --mp-shadow-sm: 0 1px 3px rgba(21, 21, 21, 0.07), 0 1px 2px rgba(21, 21, 21, 0.04);
+  --mp-shadow-md: 0 4px 12px rgba(21, 21, 21, 0.08), 0 1px 3px rgba(21, 21, 21, 0.05);
+  --mp-shadow-lg: 0 12px 28px rgba(21, 21, 21, 0.12), 0 2px 6px rgba(21, 21, 21, 0.06);
+  --mp-shadow-tactile: 0 2px 0 0 var(--mp-border-strong);
+  --mp-shadow-primary: 0 2px 0 0 var(--mp-orange-lip);
+
+  /* --- Chart Tokens --- */
+  --mp-chart-1: #f54e00; /* Orange */
+  --mp-chart-2: #1d4ed8; /* Electric Blue */
+  --mp-chart-3: #217a4b; /* Restrained Green */
+  --mp-chart-4: #be26c9; /* Magenta */
+  --mp-chart-5: #6d28d9; /* Purple */
+  --mp-chart-6: #c27803; /* Warm Amber */
+  --mp-chart-grid: #e1e3d9;
+  --mp-chart-axis: #6c6f68;
+
+  /* --- shadcn/ui Semantic Aliases --- */
+  --background: var(--mp-bg-canvas);
+  --foreground: var(--mp-text-primary);
+  --card: var(--mp-bg-surface);
+  --card-foreground: var(--mp-text-primary);
+  --popover: var(--mp-bg-surface);
+  --popover-foreground: var(--mp-text-primary);
+  --primary: var(--mp-orange);
+  --primary-foreground: #ffffff;
+  --secondary: var(--mp-bg-subtle);
+  --secondary-foreground: var(--mp-text-primary);
+  --muted: var(--mp-bg-subtle);
+  --muted-foreground: var(--mp-text-muted);
+  --accent: var(--mp-bg-mint);
+  --accent-foreground: var(--mp-text-primary);
+  --destructive: var(--mp-red);
+  --destructive-foreground: #ffffff;
+  --border: var(--mp-border-default);
+  --input: var(--mp-border-default);
+  --ring: var(--mp-blue);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* --- Foundation Surfaces --- */
+  --mp-bg-canvas: #1a1a19; /* Serene warm charcoal canvas */
+  --mp-bg-sidebar: #141413; /* Quiet deep charcoal sidebar */
+  --mp-bg-surface: #232321; /* Elevated prompt & card surface */
+  --mp-bg-subtle: #2c2c29; /* Subtle input wells & hover fills */
+  --mp-bg-mint: #1b2820; /* Muted dark mint highlight */
+  --mp-bg-sage: #222b24; /* Muted dark sage surface */
+
+  /* --- Ink / Typography --- */
+  --mp-text-primary: #ecebe4; /* Crisp warm off-white ink */
+  --mp-text-secondary: #b4b3ac; /* Readable secondary */
+  --mp-text-muted: #7f7e77; /* Quiet metadata */
+  --mp-text-inverse: #151515;
+
+  /* --- Borders --- */
+  --mp-border-subtle: #282825;
+  --mp-border-default: #333330;
+  --mp-border-strong: #474742;
+
+  /* --- Brand & Semantic Accents --- */
+  --mp-orange: #ff621a;
+  --mp-orange-hover: #f54e00;
+  --mp-orange-lip: #9e3100;
+  --mp-orange-soft: rgba(255, 98, 26, 0.16);
+  --mp-orange-border: rgba(255, 98, 26, 0.42);
+
+  --mp-blue: #60a5fa;
+  --mp-blue-soft: rgba(59, 130, 246, 0.16);
+  --mp-blue-border: rgba(96, 165, 250, 0.4);
+
+  --mp-green: #45b076;
+  --mp-green-soft: rgba(69, 176, 118, 0.15);
+  --mp-green-border: rgba(69, 176, 118, 0.38);
+
+  --mp-magenta: #e26ee5;
+  --mp-magenta-soft: rgba(226, 110, 229, 0.15);
+  --mp-magenta-border: rgba(226, 110, 229, 0.38);
+
+  --mp-purple: #a78bfa;
+  --mp-purple-soft: rgba(167, 139, 250, 0.16);
+  --mp-purple-border: rgba(167, 139, 250, 0.38);
+
+  --mp-amber: #fbbf24;
+  --mp-amber-soft: rgba(251, 191, 36, 0.15);
+  --mp-amber-border: rgba(251, 191, 36, 0.38);
+
+  --mp-red: #f87171;
+  --mp-red-soft: rgba(248, 113, 113, 0.15);
+  --mp-red-border: rgba(248, 113, 113, 0.38);
+
+  /* --- Restrained Dark Shadows --- */
+  --mp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --mp-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --mp-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.36), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --mp-shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.3);
+  --mp-shadow-tactile: 0 2px 0 0 #090a08;
+  --mp-shadow-primary: 0 2px 0 0 var(--mp-orange-lip);
+
+  /* --- Chart Tokens --- */
+  --mp-chart-1: #ff6b2b;
+  --mp-chart-2: #60a5fa;
+  --mp-chart-3: #45b076;
+  --mp-chart-4: #e26ee5;
+  --mp-chart-5: #a78bfa;
+  --mp-chart-6: #fbbf24;
+  --mp-chart-grid: #292d26;
+  --mp-chart-axis: #84897e;
+
+  /* --- shadcn/ui Semantic Aliases --- */
+  --background: var(--mp-bg-canvas);
+  --foreground: var(--mp-text-primary);
+  --card: var(--mp-bg-surface);
+  --card-foreground: var(--mp-text-primary);
+  --popover: var(--mp-bg-surface);
+  --popover-foreground: var(--mp-text-primary);
+  --primary: var(--mp-orange);
+  --primary-foreground: #ffffff;
+  --secondary: var(--mp-bg-subtle);
+  --secondary-foreground: var(--mp-text-primary);
+  --muted: var(--mp-bg-subtle);
+  --muted-foreground: var(--mp-text-muted);
+  --accent: var(--mp-bg-mint);
+  --accent-foreground: var(--mp-text-primary);
+  --destructive: var(--mp-red);
+  --destructive-foreground: #151515;
+  --border: var(--mp-border-default);
+  --input: var(--mp-border-default);
+  --ring: var(--mp-blue);
+}

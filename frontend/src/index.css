@@ -1,0 +1,152 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--mp-font-sans);
+  --font-mono: var(--mp-font-mono);
+
+  /* Core semantic surfaces & text */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* TracePulse surface palette */
+  --color-canvas: var(--mp-bg-canvas);
+  --color-sidebar: var(--mp-bg-sidebar);
+  --color-surface: var(--mp-bg-surface);
+  --color-subtle: var(--mp-bg-subtle);
+  --color-mint: var(--mp-bg-mint);
+  --color-sage: var(--mp-bg-sage);
+  --color-ink: var(--mp-text-primary);
+  --color-ink-secondary: var(--mp-text-secondary);
+  --color-ink-muted: var(--mp-text-muted);
+  --color-border-subtle: var(--mp-border-subtle);
+  --color-border-strong: var(--mp-border-strong);
+
+  /* Brand accents */
+  --color-brand-orange: var(--mp-orange);
+  --color-brand-orange-hover: var(--mp-orange-hover);
+  --color-brand-orange-soft: var(--mp-orange-soft);
+  --color-brand-orange-border: var(--mp-orange-border);
+  --color-brand-blue: var(--mp-blue);
+  --color-brand-blue-soft: var(--mp-blue-soft);
+  --color-brand-blue-border: var(--mp-blue-border);
+  --color-brand-green: var(--mp-green);
+  --color-brand-green-soft: var(--mp-green-soft);
+  --color-brand-green-border: var(--mp-green-border);
+  --color-brand-magenta: var(--mp-magenta);
+  --color-brand-magenta-soft: var(--mp-magenta-soft);
+  --color-brand-magenta-border: var(--mp-magenta-border);
+  --color-brand-purple: var(--mp-purple);
+  --color-brand-purple-soft: var(--mp-purple-soft);
+  --color-brand-purple-border: var(--mp-purple-border);
+  --color-brand-amber: var(--mp-amber);
+  --color-brand-amber-soft: var(--mp-amber-soft);
+  --color-brand-amber-border: var(--mp-amber-border);
+  --color-brand-red: var(--mp-red);
+  --color-brand-red-soft: var(--mp-red-soft);
+  --color-brand-red-border: var(--mp-red-border);
+
+  /* Radii */
+  --radius-xs: var(--mp-radius-xs);
+  --radius-sm: var(--mp-radius-sm);
+  --radius-md: var(--mp-radius-md);
+  --radius-lg: var(--mp-radius-lg);
+  --radius-xl: var(--mp-radius-xl);
+
+  /* Shadows */
+  --shadow-xs: var(--mp-shadow-xs);
+  --shadow-sm: var(--mp-shadow-sm);
+  --shadow-md: var(--mp-shadow-md);
+  --shadow-lg: var(--mp-shadow-lg);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--mp-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--mp-bg-canvas);
+    color: var(--mp-text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile micro-pattern for subtle editorial headers / hero banners */
+.mp-dot-grid {
+  background-image: radial-gradient(var(--mp-border-default) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Playful PostHog-inspired underline accent for highlighted heading words */
+.mp-highlight-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.mp-highlight-underline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.08em;
+  height: 0.28em;
+  background-color: var(--mp-orange-soft);
+  border-bottom: 2px solid var(--mp-orange);
+  z-index: -1;
+  border-radius: 2px;
+}
+
+@keyframes mp-wave-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3.5px);
+    opacity: 1;
+  }
+}
+
+.mp-wave-dot {
+  animation: mp-wave-dot 1.15s ease-in-out infinite;
+}

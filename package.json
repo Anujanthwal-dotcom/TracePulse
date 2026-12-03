@@ -1,0 +1,38 @@
+{
+  "name": "tracepulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coordinator scripts for TracePulse backend, frontend, and local infrastructure",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm infra:up --wait && pnpm py:migrate && pnpm dev:app",
+    "dev:app": "concurrently -k -n api,worker,web -c cyan,magenta,yellow \"pnpm dev:api\" \"pnpm dev:worker\" \"pnpm dev:web\"",
+    "dev:web": "pnpm --dir frontend dev",
+    "dev:api": "uv run --directory backend uvicorn tracepulse.main:app --reload --port 8000",
+    "dev:worker": "uv run --directory backend tracepulse-worker",
+    "install:web": "pnpm --dir frontend install",
+    "build": "pnpm --dir frontend build",
+    "typecheck": "pnpm --dir frontend typecheck",
+    "lint": "pnpm --dir frontend lint",
+    "format": "pnpm --dir frontend format",
+    "format:check": "pnpm --dir frontend format:check",
+    "test": "pnpm --dir frontend test",
+    "infra:up": "docker compose --env-file backend/.env up -d",
+    "infra:down": "docker compose --env-file backend/.env down",
+    "infra:logs": "docker compose --env-file backend/.env logs -f",
+    "py:sync": "uv sync --directory backend",
+    "py:lint": "uv run --directory backend ruff check .",
+    "py:format": "uv run --directory backend ruff format .",
+    "py:format:check": "uv run --directory backend ruff format --check .",
+    "py:typecheck": "uv run --directory backend mypy src",
+    "py:test": "uv run --directory backend pytest",
+    "py:migrate": "uv run --directory backend alembic upgrade head"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

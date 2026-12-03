@@ -1,0 +1,2 @@
+-- PostgreSQL initialization scripts for TracePulse local development.
+-- Mounted into /docker-entrypoint-initdb.d by docker-compose.yml.
